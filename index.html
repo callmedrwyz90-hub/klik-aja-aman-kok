@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>⚠️ TROJAN DETECTED ⚠️</title>
+    <style>
+        body {
+            background: black;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding-top: 20%;
+            margin: 0;
+            overflow: hidden;
+        }
+        .glitch {
+            font-size: 40px;
+            animation: glitch 0.3s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: -2px 0 red, 2px 0 blue; }
+            50% { text-shadow: 2px 0 red, -2px 0 blue; }
+            100% { text-shadow: -2px 0 red, 2px 0 blue; }
+        }
+        .progress {
+            width: 80%;
+            background: #111;
+            margin: 30px auto;
+            border: 1px solid #0f0;
+        }
+        .bar {
+            width: 0%;
+            height: 30px;
+            background: #0f0;
+            text-align: center;
+            line-height: 30px;
+            color: black;
+        }
+        button {
+            background: black;
+            color: #0f0;
+            border: 2px solid #0f0;
+            padding: 10px 20px;
+            font-family: monospace;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+        button:hover {
+            background: #0f0;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glitch">⚠️ TROJAN.VIRUS.X32 DETECTED ⚠️</div>
+<p>Menginfeksi sistem Anda...</p>
+<div class="progress">
+    <div class="bar" id="progressBar">0%</div>
+</div>
+<p id="message">Menyebar ke file sistem...</p>
+<button onclick="resetPrank()">💀 bayar ini agar sistem kamu aman (0882002212569) 💀</button>
+
+<script>
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 10) + 1;
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            document.getElementById("message").innerHTML = "💀 SISTEM TELAH DIHANCURKAN! 💀<br>🔓 (Cuma prank, santai aja JINK!) 🔓";
+            document.getElementById("progressBar").style.background = "red";
+        }
+        document.getElementById("progressBar").style.width = progress + "%";
+        document.getElementById("progressBar").innerHTML = progress + "%";
+        
+        if (progress > 70) {
+            document.getElementById("message").innerHTML = "⚠️ MENGIRIMKAN DATA KE SERVER HACKER...⚠️";
+        } else if (progress > 40) {
+            document.getElementById("message").innerHTML = "💣 MENGAMBIL ALIH WEBCAM & MIC (PANIK YA?🫪✌🏻) 💣";
+        }
+    }, 300);
+
+    function resetPrank() {
+        clearInterval(interval);
+        document.body.innerHTML = "<h1 style='color:#0f0'>✅ SISTEM PULIH ✅</h1><p>Tenang, gak ada virus beneran. Ini cuma HTML doang.</p><button onclick='location.reload()'>🔄 Coba Lagi</button>";
+    }
+</script>
+
+</body>
+</html>
